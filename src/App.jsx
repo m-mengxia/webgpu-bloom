@@ -11,9 +11,9 @@ export const App = () => {
   const [frameloop, setFrameloop] = useState('never')
 
   return <Canvas
-    gl={(canvas) => {
+    gl={(gl) => {
       const renderer = new THREE.WebGPURenderer({
-        canvas: canvas.canvas
+        canvas: gl.canvas
       })
       renderer.init().then(() => {
         setFrameloop('always')
